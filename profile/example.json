@@ -16,7 +16,7 @@
   "preferences": {
     "auto_commit_and_push": false,
     "release": {
-      "create_after_change": true,
+      "create_after_change": false,
       "auto_push": false
     },
     "subagents": {

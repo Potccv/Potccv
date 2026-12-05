@@ -94,8 +94,8 @@ def _check_example(repo: Path, tracked: set[str], result: CheckResult) -> None:
             if value:
                 result.add("profile_example_default", "The public example must default automatic commit to false.", relative)
         elif field == "preferences.release.create_after_change":
-            if not value:
-                result.add("profile_example_default", "The public example must default release generation to true.", relative)
+            if value:
+                result.add("profile_example_default", "The public example must default release generation to false.", relative)
         elif field == "preferences.release.auto_push":
             if value:
                 result.add("profile_example_default", "The public example must default release push to false.", relative)

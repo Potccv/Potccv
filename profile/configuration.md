@@ -15,14 +15,6 @@
 
 ## 建立配置
 
-已有配置时直接编辑现有文件，不用空模板覆盖。首次建立仓库内配置时，可在本项目根目录执行以下 PowerShell 命令；已有同名文件会保留：
+已有配置时直接编辑现有文件，不用空模板覆盖。首次建立个人配置时，**优先**在用户目录下创建 `~/.potccv/` 并从 [example.json](example.json) 复制生成 `~/.potccv/profile.json`（不依赖具体仓库目录，跨项目复用更稳妥；已有同名文件时保留）。
 
-```powershell
-if (-not (Test-Path -LiteralPath './profile/local.json')) {
-    Copy-Item -LiteralPath './profile/example.json' -Destination './profile/local.json'
-}
-```
-
-随后按需填写配置。配置中的文件路径使用绝对路径或 `~` 开头的用户目录路径。
-
-仓库外配置可由示例复制到[选择配置](#选择配置)约定的用户目录位置，也可以放在其他位置并将 `POTCCV_PROFILE` 指向该文件的绝对路径。
+若仅需针对当前仓库单独覆盖配置，也可按需复制到 `./profile/local.json`，或将配置放在其他位置并将 `POTCCV_PROFILE` 指向该文件的绝对路径。随后按需填写配置；配置中的文件路径使用绝对路径或 `~` 开头的用户目录路径。
