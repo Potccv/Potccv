@@ -7,7 +7,7 @@
 1. 使用 `git diff --cached` 和 `git diff --cached --name-only` 检查暂存内容及文件清单，只纳入应发布内容；个人配置的限制见[凭据与发布要求](../../../profile/maintenance.md#凭据与发布)。
 2. 使用 `git commit -S -m "提交说明"` 创建签名提交。
 3. 使用 `git verify-commit HEAD` 核验最近一次提交；核验其他提交时将 `HEAD` 替换为对应提交 ID。
-4. 推送至 GitHub 后，核对该提交的 `Verified` 状态及 `verification.reason=valid`。
+4. 远端为 GitHub 且 API 可达时，核对该提交的 `Verified` 状态及 `verification.reason=valid`；非 GitHub 远端或 API 不可达时，如实报告未核验。
 
 ## 补签与推送
 

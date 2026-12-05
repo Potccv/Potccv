@@ -19,7 +19,7 @@ from .paths import is_redirect, is_within
 
 _TASK_NAME = re.compile(r"^(?P<id>(?:[A-Za-z][A-Za-z0-9]*?-?\d+|\d+))[-－—_ ]+(?P<name>.+)$")
 _METADATA = re.compile(r"^(状态|摘要|创建时间|最后更新时间|完成时间|终止时间|终止原因)\s*[：:]\s*(.*?)\s*$")
-_DATE = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$")
+_DATE = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$")
 _SECTIONS = ("工作清单", "当前进展与接续")
 _STATES = ("todo", "doing", "done", "drop")
 _SUMMARY_LIMIT = 120
@@ -253,9 +253,9 @@ def _check_document(path: Path, state: str, result: CheckResult) -> None:
         try:
             if not _DATE.fullmatch(value):
                 raise ValueError("format")
-            dates[key] = datetime.strptime(value, "%Y-%m-%d %H:%M:%S")
+            dates[key] = datetime.strptime(value, "%Y-%m-%d %H:%M")
         except ValueError:
-            result.add("tasks.time_format", f"{key}必须是真实日历时间 yyyy-mm-dd hh:mm:ss，或历史例外“未记录”。", path, line)
+            result.add("tasks.time_format", f"{key}必须是真实日历时间 yyyy-mm-dd hh:mm，或历史例外“未记录”。", path, line)
     nonblank_lines = [index + 1 for index, line in enumerate(text.splitlines()) if line.strip()]
     recorded_lines = [metadata[key][0][1] for key in footer if key in metadata]
     if len(recorded_lines) == len(footer) and nonblank_lines[-len(footer):] != recorded_lines:

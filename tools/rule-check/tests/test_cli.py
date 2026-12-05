@@ -25,8 +25,8 @@ VALID_TASK = """# 独立校验工具
 使用合成事项验证。
 
 ---
-创建时间：2026-10-13 20:00:00
-最后更新时间：2026-10-13 20:01:00
+创建时间：2026-10-13 20:00
+最后更新时间：2026-10-13 20:01
 """
 
 
@@ -62,14 +62,14 @@ class CliTests(unittest.TestCase):
     def task_for_state(self, state: str) -> str:
         text = VALID_TASK
         if state == "doing":
-            text = text.replace("状态：todo", "状态：doing").replace("最后更新时间：2026-10-13 20:01:00", "最后更新时间：2026-10-13 20:02:00")
+            text = text.replace("状态：todo", "状态：doing").replace("最后更新时间：2026-10-13 20:01", "最后更新时间：2026-10-13 20:02")
         elif state == "done":
-            text = text.replace("状态：todo", "状态：done").replace("最后更新时间：2026-10-13 20:01:00", "最后更新时间：2026-10-13 20:02:00")
-            text += "完成时间：2026-10-13 20:02:00\n"
+            text = text.replace("状态：todo", "状态：done").replace("最后更新时间：2026-10-13 20:01", "最后更新时间：2026-10-13 20:02")
+            text += "完成时间：2026-10-13 20:02\n"
         elif state == "drop":
-            text = text.replace("状态：todo", "状态：drop").replace("最后更新时间：2026-10-13 20:01:00", "最后更新时间：2026-10-13 20:02:00")
+            text = text.replace("状态：todo", "状态：drop").replace("最后更新时间：2026-10-13 20:01", "最后更新时间：2026-10-13 20:02")
             text = text.replace("状态：drop\n", "状态：drop\n终止原因：合成回归已取消\n")
-            text += "终止时间：2026-10-13 20:02:00\n"
+            text += "终止时间：2026-10-13 20:02\n"
         return text
 
     def test_tasks_json_is_read_only(self):
