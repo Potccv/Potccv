@@ -70,7 +70,7 @@ def _check_example(repo: Path, tracked: set[str], result: CheckResult) -> None:
         "preferences": {
             "auto_commit_and_push": bool,
             "release": {"create_after_change": bool, "auto_push": bool},
-            "subagents": {"model": str, "reasoning_effort": str},
+            "subagents": {"model": str},
         },
         **{key: dict for key in ("hosts", "devices", "services", "contacts", "project_locations")},
     }
@@ -99,7 +99,7 @@ def _check_example(repo: Path, tracked: set[str], result: CheckResult) -> None:
         elif field == "preferences.release.auto_push":
             if value:
                 result.add("profile_example_default", "The public example must default release push to false.", relative)
-        elif field in {"preferences.subagents.model", "preferences.subagents.reasoning_effort"}:
+        elif field == "preferences.subagents.model":
             if not value.strip():
                 result.add("profile_example_default", f"The generic default at {field} must be nonempty.", relative)
         elif value:

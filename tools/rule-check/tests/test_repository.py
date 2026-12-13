@@ -20,7 +20,7 @@ def example_profile():
         "preferences": {
             "auto_commit_and_push": False,
             "release": {"create_after_change": False, "auto_push": False},
-            "subagents": {"model": "gpt-6.1-sol", "reasoning_effort": "high"},
+            "subagents": {"model": "gpt-6.3-astra"},
         },
         **{key: {} for key in ("hosts", "devices", "services", "contacts", "project_locations")},
     }
@@ -247,6 +247,8 @@ class RepositoryTests(unittest.TestCase):
             ("dict", lambda value: value["credentials"].update(values={"synthetic": "sentinel"}), "profile_example_not_empty"),
             ("release_create", lambda value: value["preferences"]["release"].update(create_after_change=True), "profile_example_default"),
             ("release_push", lambda value: value["preferences"]["release"].update(auto_push=True), "profile_example_default"),
+            ("subagent_model", lambda value: value["preferences"]["subagents"].update(model=" "), "profile_example_default"),
+            ("fixed_effort", lambda value: value["preferences"]["subagents"].update(reasoning_effort="high"), "profile_example_schema"),
         ):
             with self.subTest(field=field):
                 value = example_profile()
